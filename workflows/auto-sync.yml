@@ -16,12 +16,13 @@ jobs:
           fetch-depth: 0
       - name: Sync with upstream
         run: |
-          UPSTREAM_URL="https://github.com"
-          BOT_EMAIL="41898282+github-actions[bot]@https://github.com"
+          HOST="github.com"
+          OWNER="tc-mods"
+          REPO="TromboneDB.git"
 
           git config user.name "github-actions[bot]"
-          git config user.email "$BOT_EMAIL"
-          git remote add upstream "$UPSTREAM_URL"
+          git config user.email "41898282+github-actions[bot]@users.noreply.${HOST}"
+          git remote add upstream "https://${HOST}/${OWNER}/${REPO}"
           git fetch upstream
           # "-X ours" keeps your CusTROMBONE branding if docs/index.html changes upstream
           git merge upstream/master -X ours --no-edit
